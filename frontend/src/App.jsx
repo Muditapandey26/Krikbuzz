@@ -1,23 +1,30 @@
+import { Navigate, Route, Routes } from 'react-router-dom';
+import Shell from './components/Shell.jsx';
+import { MatchProvider } from './context/MatchContext.jsx';
+import AuthPage from './pages/AuthPage.jsx';
+import MatchCentre from './pages/MatchCentre.jsx';
+import Predictions from './pages/Predictions.jsx';
+import Leaderboard from './pages/Leaderboard.jsx';
 import Admin from './pages/Admin.jsx';
-import { useMatchSocket } from './hooks/useMatchSocket.js';
-
-function Feed() {
-  const { status, balls } = useMatchSocket('demo');
-  return (
-    <main className="min-h-screen bg-zinc-950 p-6 text-zinc-100">
-      <h1 className="text-2xl font-bold text-lime-400">Krikbuzz Live</h1>
-      <p className="text-zinc-400">Simulated match · {status}</p>
-      <ul className="mt-4 space-y-1">
-        {balls.slice(-20).reverse().map((b) => (
-          <li key={b.seq}>
-            #{b.seq} · {b.over_number}.{b.ball_number} · {b.batter}: {b.is_wicket ? 'WICKET' : `${b.runs} run(s)`} {b.extras_type ?? ''}
-          </li>
-        ))}
-      </ul>
-    </main>
-  );
-}
+import Chat from './pages/Chat.jsx';
+import AskMatch from './pages/AskMatch.jsx';
 
 export default function App() {
-  return window.location.pathname === '/admin' ? <Admin /> : <Feed />;
+  return (
+    <MatchProvider>
+      <Shell>
+        <Routes>
+          <Route path="/" element={<MatchCentre />} />
+          <Route path="/predict" element={<Predictions />} />
+          <Route path="/leaderboard" element={<Leaderboard />} />
+          <Route path="/login" element={<AuthPage mode="login" />} />
+          <Route path="/signup" element={<AuthPage mode="signup" />} />
+          <Route path="/admin" element={<Admin />} />
+          <Route path="*" element={<Navigate to="/" replace />} />
+          <Route path="/chat" element={<Chat />} />
+          <Route path="/ask" element={<AskMatch />} />
+        </Routes>
+      </Shell>
+    </MatchProvider>
+  );
 }

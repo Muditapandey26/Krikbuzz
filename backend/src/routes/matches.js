@@ -6,7 +6,7 @@ import { validate } from '../middleware/validate.js';
 import { HttpError } from '../utils/errors.js';
 
 const simulateSchema = z.preprocess((body) => body ?? {}, z.object({
-  action: z.enum(['start', 'tick', 'pause', 'resume', 'takeover']).default('start'),
+  action: z.enum(['start', 'tick', 'pause', 'resume','end', 'takeover']).default('start'),
   sessionId: z.uuid().optional(),
   expectedSeq: z.number().int().min(0).optional(),
 }));

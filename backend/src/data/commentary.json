@@ -1,0 +1,9 @@
+{
+  "dot": ["{bowler} keeps {batter} quiet."], "one": ["{batter} takes a single."],
+  "two": ["{batter} comes back for two."], "three": ["{batter} runs three."],
+  "four": ["{batter} finds the boundary!"], "six": ["{batter} launches it over the rope!"],
+  "wide": ["{bowler} strays wide."], "no_ball": ["No ball from {bowler}."],
+  "bye": ["They sneak a bye."], "leg_bye": ["Off the pads for a leg bye."],
+  "bowled": ["{bowler} hits the stumps. {out} goes!"], "caught": ["{out} is caught!"],
+  "lbw": ["{out} is trapped leg before."], "run_out": ["{out} is run out!"], "stumped": ["{out} is stumped!"]
+}

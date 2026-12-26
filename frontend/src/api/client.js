@@ -7,7 +7,10 @@ export async function api(path, { body, token } = {}) {
     },
     body: body && JSON.stringify(body),
   });
-  const data = await res.json();
-  if (!res.ok) throw Object.assign(new Error(data.error), { status: res.status });
+  const data = await res.json().catch(() => ({}));
+  if (!res.ok) {
+    const message = res.status === 429 && !data.error ? 'Too many tries. Wait a minute.' : data.error;
+    throw Object.assign(new Error(message || 'Request failed'), { status: res.status });
+  }
   return data;
 }
