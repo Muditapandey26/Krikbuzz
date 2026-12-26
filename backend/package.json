@@ -4,8 +4,9 @@
   "description": "",
   "main": "index.js",
   "scripts": {
-    "test": "node --test",
-    "dev": "node --watch src/local.js"
+  "test": "node --test",
+  "dev": "node --watch src/local.js",
+  "start": "node src/local.js"
   },
   "keywords": [],
   "author": "",
