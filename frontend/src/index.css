@@ -1,15 +1,15 @@
-@import url('https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&family=Barlow+Condensed:wght@500;600;700;800&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700;800&family=Barlow+Condensed:wght@500;600;700;800;900&display=swap');
 @import "tailwindcss";
 
 @theme {
   --font-sans: 'Barlow', system-ui, sans-serif;
   --font-score: 'Barlow Condensed', 'Arial Narrow', sans-serif;
-  --color-pitch: #0a0f0d;
-  --color-panel: #121a16;
-  --color-line: #25322c;
+  --color-pitch: #080e0b;
+  --color-panel: #131e17;
+  --color-line: #2b3b30;
   --color-lime: #c8f43a;
-  --color-ink: #f3f7f1;
-  --color-mute: #93a59b;
+  --color-ink: #f4f8f2;
+  --color-mute: #9aada0;
   --color-wicket: #ff5c6c;
 }
 
@@ -20,7 +20,7 @@
 
   html {
     scroll-behavior: smooth;
-    scrollbar-color: #35473b #0a0f0d;
+    scrollbar-color: #435b47 #080e0b;
   }
 
   body {
@@ -28,11 +28,12 @@
     min-height: 100vh;
     overflow-x: clip;
     background:
-      radial-gradient(850px 420px at 50% -130px, #203b28 0%, transparent 72%),
-      var(--color-pitch);
-    background-repeat: no-repeat;
+      radial-gradient(1000px 500px at 50% -150px, #294b31 0%, transparent 72%),
+      linear-gradient(180deg, #0b130e, #080e0b 65%);
     color: var(--color-ink);
     font-family: var(--font-sans);
+    font-size: 16px;
+    line-height: 1.6;
     -webkit-font-smoothing: antialiased;
   }
 
@@ -42,30 +43,36 @@
 
   ::selection {
     background: #c8f43a55;
-    color: #ffffff;
+    color: white;
   }
 }
 
 :focus-visible {
   outline: 2px solid var(--color-lime);
-  outline-offset: 3px;
+  outline-offset: 4px;
 }
 
 .font-score {
   font-family: var(--font-score);
   font-variant-numeric: tabular-nums;
-  letter-spacing: 0.015em;
+  letter-spacing: 0.02em;
 }
 
-/* Header and navigation */
+/* Header */
+
 header {
   position: sticky;
   top: 0;
-  z-index: 20;
-  background: #0a0f0df2;
-  border-bottom: 1px solid #25322c99;
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
+  z-index: 30;
+  background: #09110df5;
+  border-bottom: 1px solid #344838;
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  box-shadow: 0 5px 25px #0003;
+}
+
+header a {
+  transition: color .2s ease;
 }
 
 nav[aria-label="Main"] {
@@ -73,50 +80,85 @@ nav[aria-label="Main"] {
 }
 
 nav[aria-label="Main"] a {
-  border-radius: 11px;
-  transition: color .2s ease, background .2s ease, transform .2s ease;
+  border-radius: 12px;
+  min-height: 44px;
+  transition: all .2s ease;
 }
 
 nav[aria-label="Main"] a:hover {
   color: var(--color-lime);
-  background: #c8f43a0d;
+  background: #c8f43a12;
 }
 
 nav[aria-label="Main"] a[aria-current="page"] {
-  background: #c8f43a17;
+  background: #c8f43a1c;
   color: var(--color-lime);
+  box-shadow: inset 0 -2px var(--color-lime);
 }
 
-/* Main content and cards */
+/* Main layout */
+
 main {
   min-width: 0;
+  font-size: 1rem;
 }
 
+main h1 {
+  font-size: clamp(1.8rem, 3vw, 2.5rem);
+  font-weight: 800;
+  line-height: 1.2;
+  letter-spacing: -.035em;
+}
+
+main h2 {
+  font-size: clamp(1.35rem, 2.2vw, 1.75rem);
+  font-weight: 700;
+  line-height: 1.3;
+}
+
+main h3 {
+  font-size: 1.2rem;
+  font-weight: 700;
+}
+
+/* Cards */
+
 main section.rounded-lg {
-  border: 1px solid #25322c;
-  border-radius: 16px;
-  background: linear-gradient(145deg, #17221b, #101713);
-  box-shadow: 0 8px 28px #0004;
-  transition: border-color .2s ease, box-shadow .2s ease;
+  border: 1px solid #2b3d30;
+  border-radius: 20px;
+  background:
+    linear-gradient(145deg, #19261d, #111a14);
+  box-shadow:
+    0 10px 30px #0004,
+    inset 0 1px #ffffff08;
+  padding: 1.4rem;
+  transition:
+    border-color .25s ease,
+    transform .25s ease,
+    box-shadow .25s ease;
 }
 
 main section.rounded-lg:hover {
-  border-color: #405747;
-  box-shadow: 0 12px 32px #0005;
+  border-color: #536d4c;
+  box-shadow: 0 14px 38px #0005;
 }
 
 /* Scoreboard */
+
 section[aria-label="Scoreboard"] {
   position: relative;
   isolation: isolate;
   overflow: hidden;
-  padding: 1.5rem;
-  border: 1px solid #c8f43a55;
-  border-radius: 18px;
+  padding: clamp(1.5rem, 3vw, 2.4rem);
+  border: 1px solid #c8f43a70;
+  border-radius: 24px;
   background:
-    radial-gradient(450px 240px at 100% 0%, #c8f43a20, transparent 70%),
-    linear-gradient(145deg, #17251b, #101713) !important;
-  box-shadow: 0 12px 40px #0005;
+    radial-gradient(500px 260px at 100% 0%, #c8f43a24, transparent 70%),
+    radial-gradient(400px 250px at 0% 100%, #244d2c35, transparent 70%),
+    linear-gradient(145deg, #1b2b1e, #101a13) !important;
+  box-shadow:
+    0 18px 55px #0006,
+    inset 0 1px #ffffff10;
 }
 
 section[aria-label="Scoreboard"]::before {
@@ -124,35 +166,65 @@ section[aria-label="Scoreboard"]::before {
   position: absolute;
   z-index: -1;
   inset: 0 0 auto;
-  height: 3px;
-  background: linear-gradient(90deg, #c8f43a, #8cae24, transparent);
+  height: 4px;
+  background: linear-gradient(90deg, #c8f43a, #8da72a, transparent);
 }
 
 section[aria-label="Scoreboard"] p.font-score {
-  font-weight: 700;
-  text-shadow: 0 0 24px #c8f43a18;
+  font-size: clamp(3.5rem, 8vw, 6rem);
+  font-weight: 800;
+  line-height: 1.05;
+  text-shadow: 0 0 35px #c8f43a25;
 }
 
+section[aria-label="Scoreboard"] p.font-score span:first-child {
+  font-size: inherit;
+}
+
+section[aria-label="Scoreboard"] .text-sm {
+  font-size: .95rem;
+}
+
+/* Player information */
+
 section[aria-label="Players"] p {
-  padding-block: 0.45rem;
-  border-bottom: 1px solid #25322c80;
+  padding-block: .65rem;
+  border-bottom: 1px solid #2b3b3080;
+  font-size: 1rem;
+}
+
+section[aria-label="Players"] p:last-child {
+  border-bottom: 0;
+}
+
+/* Ball-by-ball commentary */
+
+section[aria-label="Ball by ball"] li {
+  padding: .8rem .9rem;
+  border-bottom: 1px solid #2b3b3060;
+  border-radius: 10px;
+  transition: background .2s ease;
+}
+
+section[aria-label="Ball by ball"] li:hover {
+  background: #ffffff0a;
 }
 
 /* Lists and leaderboards */
+
 main ul li,
 main ol li {
-  border-radius: 9px;
+  border-radius: 11px;
   transition: background .2s ease;
 }
 
 main ul li:hover,
 main ol li:hover {
-  background: #ffffff09;
+  background: #ffffff0a;
 }
 
-section[aria-label="Ball by ball"] li {
-  padding-inline: 0.65rem;
-  border-radius: 10px;
+main ol li {
+  padding-block: .5rem;
 }
 
 main ol li:nth-child(1) > span:first-child {
@@ -168,21 +240,25 @@ main ol li:nth-child(3) > span:first-child {
 }
 
 /* Buttons */
+
 main button {
-  min-height: 44px;
-  border-radius: 11px;
-  text-transform: none;
+  min-height: 48px;
+  padding: .65rem 1.15rem;
+  border-radius: 12px;
+  font-size: .98rem;
+  font-weight: 600;
   transition:
     background .2s ease,
     color .2s ease,
     border-color .2s ease,
     filter .2s ease,
-    transform .15s ease,
+    transform .18s ease,
     box-shadow .2s ease;
 }
 
 main button:hover:not(:disabled) {
-  filter: brightness(1.08);
+  filter: brightness(1.1);
+  transform: translateY(-1px);
 }
 
 main button:active:not(:disabled) {
@@ -190,12 +266,12 @@ main button:active:not(:disabled) {
 }
 
 main button.bg-lime:hover:not(:disabled) {
-  box-shadow: 0 0 18px #c8f43a30;
+  box-shadow: 0 0 22px #c8f43a38;
 }
 
 main button:disabled {
   cursor: not-allowed;
-  opacity: .55;
+  opacity: .5;
 }
 
 main button.rounded-full {
@@ -207,7 +283,8 @@ main button.rounded-full:hover:not(:disabled) {
   color: var(--color-lime);
 }
 
-/* Admin controls: End button */
+/* Admin end-match button */
+
 main .flex-wrap > button.bg-lime:last-child {
   background: transparent;
   color: var(--color-wicket);
@@ -215,16 +292,24 @@ main .flex-wrap > button.bg-lime:last-child {
 }
 
 main .flex-wrap > button.bg-lime:last-child:hover:not(:disabled) {
-  background: #ff5c6c12;
-  box-shadow: 0 0 15px #ff5c6c20;
+  background: #ff5c6c15;
+  box-shadow: 0 0 18px #ff5c6c25;
 }
 
 /* Inputs */
+
 main input,
 main textarea,
 main select {
-  border-radius: 11px;
+  min-height: 46px;
+  padding: .7rem .9rem;
+  border-radius: 12px;
+  font-size: 1rem;
   transition: border-color .2s ease, box-shadow .2s ease;
+}
+
+main textarea {
+  min-height: 100px;
 }
 
 main input:focus,
@@ -240,8 +325,65 @@ main textarea::placeholder {
   color: #82948a;
 }
 
-/* Mobile layout */
+/* Tables */
+
+main table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  font-size: .98rem;
+}
+
+main th {
+  color: #c8f43a;
+  font-weight: 700;
+  text-align: left;
+  padding: .85rem .9rem;
+}
+
+main td {
+  padding: .85rem .9rem;
+  border-top: 1px solid #2b3b3080;
+}
+
+/* Links */
+
+main a {
+  transition: color .2s ease;
+}
+
+main a:hover {
+  color: var(--color-lime);
+}
+
+/* Desktop spacing */
+
+@media (min-width: 1024px) {
+  main {
+    font-size: 1.05rem;
+  }
+
+  main section.rounded-lg {
+    padding: 1.7rem;
+    border-radius: 22px;
+  }
+
+  section[aria-label="Scoreboard"] {
+    padding: 2.5rem;
+  }
+}
+
+/* Tablet and mobile */
+
 @media (max-width: 767px) {
+  body {
+    font-size: 15px;
+  }
+
+  header {
+    backdrop-filter: blur(14px);
+  }
+
   nav[aria-label="Main"] {
     gap: 0;
     padding-inline: 4px;
@@ -250,14 +392,14 @@ main textarea::placeholder {
   nav[aria-label="Main"] a {
     flex: 1;
     min-width: 0;
-    min-height: 52px;
+    min-height: 50px;
     justify-content: center;
     padding-inline: 2px;
-    font-size: .75rem;
+    font-size: .78rem;
   }
 
   .min-h-screen.pb-20 {
-    padding-bottom: calc(5rem + env(safe-area-inset-bottom, 0px));
+    padding-bottom: calc(5.5rem + env(safe-area-inset-bottom, 0px));
   }
 
   main {
@@ -265,7 +407,20 @@ main textarea::placeholder {
   }
 
   main section.rounded-lg {
-    border-radius: 14px;
+    padding: 1.15rem;
+    border-radius: 17px;
+  }
+
+  main h1 {
+    font-size: 1.8rem;
+  }
+
+  main h2 {
+    font-size: 1.35rem;
+  }
+
+  main button {
+    min-height: 46px;
   }
 
   main input,
@@ -275,37 +430,60 @@ main textarea::placeholder {
   }
 
   section[aria-label="Scoreboard"] {
-    padding: 1rem;
-    border-radius: 15px;
+    padding: 1.3rem;
+    border-radius: 18px;
+  }
+
+  section[aria-label="Scoreboard"] p.font-score {
+    font-size: clamp(3.3rem, 17vw, 5rem);
   }
 
   section[aria-label="Scoreboard"] p.font-score > span:first-child {
-    font-size: clamp(3.25rem, 18vw, 4.5rem);
-    line-height: 1.1;
+    font-size: inherit;
   }
 
   main .flex-wrap:has(> button.bg-lime) {
     display: grid;
-    grid-template-columns: 1fr 1fr;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: .65rem;
+  }
+
+  main table {
+    font-size: .88rem;
+  }
+
+  main th,
+  main td {
+    padding: .7rem .55rem;
   }
 }
 
 /* Small phones */
+
 @media (max-width: 360px) {
   header .max-w-24 {
     display: none;
   }
 
+  main {
+    padding-inline: 9px;
+  }
+
+  main section.rounded-lg {
+    padding: .95rem;
+  }
+
   main .grid-cols-3 button {
-    font-size: 1.5rem;
+    font-size: 1.35rem;
   }
 
   section[aria-label="Scoreboard"] {
-    padding: .85rem;
+    padding: 1rem;
   }
 }
 
 /* Accessibility */
+
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,
