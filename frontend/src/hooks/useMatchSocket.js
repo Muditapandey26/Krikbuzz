@@ -1,27 +1,25 @@
 import { useEffect, useState } from 'react';
 
-const WS_URL = import.meta.env.VITE_WS_URL;
-
 export function useMatchSocket(matchId) {
   const [status, setStatus] = useState('reconnecting');
-  const [hello, setHello] = useState(null);
+  const [balls, setBalls] = useState([]);
 
   useEffect(() => {
-    let socket;
-    let timer;
+    let socket, timer;
     let attempt = 0;
     let stopped = false;
+    let last = 0;
+    setBalls([]);
 
     function connect() {
-      socket = new WebSocket(`${WS_URL}/ws?matchId=${encodeURIComponent(matchId)}&since=0`);
-
-      socket.onopen = () => {
-        attempt = 0;
-        setStatus('connected');
-      };
-      socket.onmessage = (event) => {
-        const message = JSON.parse(event.data);
-        if (message.type === 'ready') setHello(message);
+      socket = new WebSocket(`${import.meta.env.VITE_WS_URL}/ws?matchId=${matchId}&since=${last}`);
+      socket.onopen = () => { attempt = 0; setStatus('connected'); };
+      socket.onmessage = ({ data }) => {
+        const msg = JSON.parse(data);
+        if (msg.type !== 'ball' || msg.seq <= last) return;
+        if (last && msg.seq > last + 1) return socket.close(); // gap: replay
+        last = msg.seq;
+        setBalls((list) => [...list, msg]);
       };
       socket.onclose = () => {
         if (stopped) return;
@@ -31,12 +29,8 @@ export function useMatchSocket(matchId) {
     }
 
     connect();
-    return () => {
-      stopped = true;
-      clearTimeout(timer);
-      socket.close();
-    };
+    return () => { stopped = true; clearTimeout(timer); socket.close(); };
   }, [matchId]);
 
-  return { status, hello };
+  return { status, balls };
 }

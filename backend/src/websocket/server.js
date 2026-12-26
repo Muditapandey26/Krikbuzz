@@ -1,6 +1,9 @@
 import { randomUUID } from 'node:crypto';
 import { WebSocketServer } from 'ws';
 import { env } from '../config/env.js';
+import { ballsSince } from '../services/match.js';
+import { createFeed } from './replay.js';
+import { join } from './rooms.js';
 
 // Identifies which server instance a client reached
 const instanceId = randomUUID().slice(0, 8);
@@ -34,13 +37,40 @@ export function attachWebSocket(server) {
     });
   });
 
-  wss.on('connection', (ws, { matchId, since }) => {
+   wss.on('connection', async (ws, { matchId, since }) => {
     ws.isAlive = true;
     ws.on('pong', () => { ws.isAlive = true; });
     ws.on('error', (error) => console.error('WebSocket error:', error.message));
     ws.send(JSON.stringify({ type: 'ready', matchId, since, instanceId }));
-  });
 
+    const feed = createFeed({
+      since,
+      fetchSince: async (after) => (await ballsSince(matchId, after)).balls,
+      send: (ball) => {
+        if (ws.readyState !== ws.OPEN) return;
+        if (ws.bufferedAmount > 1_000_000) return ws.terminate(); // too slow
+        ws.send(JSON.stringify({ ...ball, type: 'ball', matchId }));
+      },
+    });
+    const fail = (error) => {
+      console.error('Feed error:', error.message);
+      ws.close(1011);
+    };
+
+    const room = join(matchId, {
+      onBall: (ball) => feed.push(ball).catch(fail),
+      onResync: () => feed.sync().catch(fail),
+      onLatest: (seq) => feed.catchUp(seq).catch(fail),
+    });
+    ws.on('close', room.leave);
+
+    try {
+      await room.ready; // listen first, then read history
+      await feed.sync();
+    } catch (error) {
+      fail(error);
+    }
+  });
   // Heartbeat: drop connections that stop answering pings
   setInterval(() => {
     for (const ws of wss.clients) {
