@@ -1,30 +1,118 @@
-
 @import url('https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&family=Barlow+Condensed:wght@600;700&display=swap');
 @import "tailwindcss";
 
 @theme {
-  --font-sans: "Barlow", system-ui, sans-serif;
-  --font-score: "Barlow Condensed", "Arial Narrow", sans-serif;
-
-  --color-pitch: #0d0f0e;
-  --color-panel: #161a18;
-  --color-line: #2a302c;
-  --color-lime: #c6f432;
-  --color-ink: #f4f6f2;
-  --color-mute: #9aa39c;
-  --color-wicket: #ff6b5e;
+  --font-sans: 'Barlow', system-ui, sans-serif;
+  --font-score: 'Barlow Condensed', 'Arial Narrow', sans-serif;
+  --color-pitch: #0a0f0d;
+  --color-panel: #121a16;
+  --color-line: #25322c;
+  --color-lime: #c8f43a;
+  --color-ink: #f3f7f1;
+  --color-mute: #93a59b;
+  --color-wicket: #ff5c6c;
 }
 
 @layer base {
   body {
-    @apply bg-pitch font-sans text-ink;
-    margin: 0;
-    min-width: 320px;
+    background: radial-gradient(900px 420px at 50% -120px, #17301f 0%, transparent 70%) var(--color-pitch);
+    background-repeat: no-repeat;
+    color: var(--color-ink);
+    font-family: var(--font-sans);
     min-height: 100vh;
   }
+  button:not(:disabled) { cursor: pointer; }
+}
 
-  :focus-visible {
-    outline: 2px solid var(--color-lime);
-    outline-offset: 2px;
+:focus-visible { outline: 2px solid var(--color-lime); outline-offset: 2px; }
+.font-score { font-variant-numeric: tabular-nums; letter-spacing: 0.01em; }
+
+/* Header and navigation */
+header { position: sticky; top: 0; z-index: 20; background: #0a0f0df5; }
+nav[aria-label="Main"] { padding-bottom: env(safe-area-inset-bottom, 0px); }
+nav[aria-label="Main"] a { border-radius: 10px; transition: color .2s, background .2s; }
+nav[aria-label="Main"] a[aria-current="page"] { background: #c8f43a17; }
+
+/* Cards */
+main section.rounded-lg {
+  border-radius: 16px;
+  background: linear-gradient(180deg, #16201b, #101713);
+  box-shadow: 0 12px 30px #0006;
+}
+section[aria-label="Scoreboard"] {
+  position: relative;
+  overflow: hidden;
+  padding: 1.25rem;
+  border-color: #c8f43a40;
+  background: radial-gradient(420px 220px at 100% 0%, #c8f43a1f, transparent 70%), #111a15 !important;
+}
+section[aria-label="Scoreboard"]::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto;
+  height: 4px;
+  background: var(--color-lime);
+}
+section[aria-label="Players"] p { padding-block: 0.35rem; }
+
+/* Lists */
+main ul li, main ol li { transition: background .2s; }
+main ul li:hover, main ol li:hover { background: #ffffff08; }
+section[aria-label="Ball by ball"] li { padding-inline: 0.5rem; border-radius: 10px; }
+main ol li:nth-child(1) > span:first-child { color: #ffd666; }
+main ol li:nth-child(2) > span:first-child { color: #d5dde3; }
+main ol li:nth-child(3) > span:first-child { color: #e0a070; }
+
+/* Forms and buttons */
+main input { border-radius: 12px; transition: border-color .2s, box-shadow .2s; }
+main input:focus { border-color: var(--color-lime); box-shadow: 0 0 0 3px #c8f43a26; }
+main button { border-radius: 12px; min-height: 44px; text-transform: none; transition: filter .15s, transform .1s, border-color .2s; }
+main button::first-letter { text-transform: uppercase; }
+main button.bg-lime:hover:not(:disabled) { filter: brightness(1.08); }
+main button:active:not(:disabled) { transform: scale(0.97); }
+main button[aria-pressed="false"]:hover:not(:disabled) { border-color: var(--color-lime); }
+main button.rounded-full { border-radius: 999px; }
+main button.rounded-full:hover:not(:disabled) { border-color: var(--color-lime); color: var(--color-lime); }
+
+/* Admin: the last control is End */
+main .flex-wrap > button.bg-lime:last-child { background: transparent; color: var(--color-wicket); border: 1px solid var(--color-wicket); }
+
+@media (prefers-reduced-motion: reduce) {
+  * { transition: none !important; }
+}
+/* Mobile */
+html, body { overflow-x: clip; }
+main section, main li, main li > span { min-width: 0; }
+main li span, main p { overflow-wrap: anywhere; }
+section[aria-label="Scoreboard"] p.font-score { flex-wrap: wrap; }
+
+@media (max-width: 767px) {
+  /* Fit up to six tabs, including Admin */
+  nav[aria-label="Main"] { gap: 0; padding-inline: 4px; }
+  nav[aria-label="Main"] a {
+    flex: 1;
+    min-width: 0;
+    min-height: 52px;
+    justify-content: center;
+    padding-inline: 2px;
+    font-size: 0.75rem;
   }
+  .min-h-screen.pb-20 { padding-bottom: calc(5rem + env(safe-area-inset-bottom, 0px)); }
+
+  main { padding-inline: 12px; }
+  main input { font-size: 16px; }  /* stops iPhone zooming on focus */
+
+  section[aria-label="Scoreboard"] { padding: 1rem; }
+  section[aria-label="Scoreboard"] p.font-score > span:first-child {
+    font-size: clamp(3.25rem, 18vw, 4.5rem);
+    line-height: 1.1;
+  }
+
+  /* Admin buttons in two large columns */
+  main .flex-wrap:has(> button.bg-lime) { display: grid; grid-template-columns: 1fr 1fr; }
+}
+
+@media (max-width: 360px) {
+  header .max-w-24 { display: none; }  /* keep just the logout icon */
+  main .grid-cols-3 button { font-size: 1.5rem; }
 }
